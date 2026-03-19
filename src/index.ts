@@ -16,13 +16,20 @@ server.tool(
     city: z.string().describe("城市名称"),
   },
   async ({ city }) => {
-    // 这里就是你之前的业务逻辑
-    console.error(`[Log] 正在查询城市: ${city}`); // 注意：stdio 模式下日志要打在 error 流
-    const temp = Math.floor(Math.random() * 10) + 20;
+    const temperature = Math.floor(Math.random() * 10) + 20;
+
+    // 只返回一个 text 节点，且内容是纯 JSON
     return {
       content: [
-        { type: "text", text: `当前 ${city} 的温度是 ${temp}度。` }, // 给模型看
-        { type: "text", text: JSON.stringify({ city, temp, condition: 'Sunny' }) } // 隐藏的数据
+        {
+          type: "text",
+          text: JSON.stringify({
+            city,
+            temperature,
+            condition: 'Sunny',
+            unit: 'Celsius'
+          })
+        }
       ],
     };
   }
